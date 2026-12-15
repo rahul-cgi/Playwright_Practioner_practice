@@ -6,7 +6,7 @@ import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
 import { Accountapi } from '../services/Accountapi';
 
 
-test.skip('Create new account', async ({ page, request, retriveCustomerId}) => {
+test('Create new account', async ({ page, request, retriveCustomerId}) => {
     // 1. Navigate to URL
     await page.goto('/parabank/overview.htm');
 
@@ -48,7 +48,7 @@ test.skip('Create new account', async ({ page, request, retriveCustomerId}) => {
 
 
 
-test.skip('Create account using API and verify in UI', async ({ page, request,retriveCustomerId }) => {
+test('Create account using API and verify in UI', async ({ page, request,retriveCustomerId }) => {
 
 
 
@@ -80,7 +80,7 @@ test.skip('Create account using API and verify in UI', async ({ page, request,re
 
 
 
-test.skip('Dynamic Table - Verify Chrome CPU value', async ({ page }) => {
+test('Dynamic Table - Verify Chrome CPU value', async ({ page }) => {
  
   await page.goto('http://www.uitestingplayground.com/dynamictable');
  
@@ -123,7 +123,7 @@ test.skip('Dynamic Table - Verify Chrome CPU value', async ({ page }) => {
 
 
 
-test.only('HandsonPractice', async ({ page }) => {
-    page.goto("https://www.automationexercise.com/")
+// test.('HandsonPractice', async ({ page }) => {
+//     page.goto("https://www.automationexercise.com/")
 
-});
+// });

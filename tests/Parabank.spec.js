@@ -9,7 +9,7 @@ import { Accountapi } from '../services/Accountapi';
 const username = "rahul123";
 const password = "Rahul@23";
 
-test.skip("Verify user can transfer funds successfully", async ({ page }) => {
+test("Verify user can transfer funds successfully", async ({ page }) => {
     await page.goto('/parabank/index.htm');
     const lp = new LoginPage(page);
     await lp.loginToApp(username, password);
@@ -17,7 +17,7 @@ test.skip("Verify user can transfer funds successfully", async ({ page }) => {
     await transfunds.transferfunds("100");
 })
 
-test.skip('Verifying account information from API', async ({ request,retriveCustomerId }) => {
+test('Verifying account information from API', async ({ request,retriveCustomerId }) => {
       
     //2. using the customer id , get the account id's 
     const accountapi = new Accountapi(request);
@@ -29,7 +29,7 @@ test.skip('Verifying account information from API', async ({ request,retriveCust
 
 })
 
-test.skip("Verify user can transfer funds successfully_", async ({ page, authenticatedUser }) => {
+test("Verify user can transfer funds successfully_", async ({ page, authenticatedUser }) => {
     // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
     // const lp = new LoginPage(page);
     // await lp.loginToApp(username, password);
@@ -38,7 +38,7 @@ test.skip("Verify user can transfer funds successfully_", async ({ page, authent
 })
 
 
-test.only("Verify user can transfer funds successfully__", async ({ page, authenticatedUser }) => {
+test("Verify user can transfer funds successfully__", async ({ page, authenticatedUser }) => {
     // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
     // const lp = new LoginPage(page);
     // await lp.loginToApp(username, password);

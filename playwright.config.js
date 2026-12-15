@@ -4,9 +4,9 @@ const authFile = 'playwright/.auth/user.json';
 
 import dotenv from 'dotenv';
 dotenv.config({
-  // path: `env.${process.env.TEST_ENV || 'qa'}`, //$env:TEST_ENV="qa"
-  // override:true
-  path:`.env.${process.env.TEST_ENV}`,
+   path: `env.${process.env.TEST_ENV || 'qa'}`, //$env:TEST_ENV="qa"
+   override:true
+  //path:`.env.${process.env.TEST_ENV}`,
 })
 
 
