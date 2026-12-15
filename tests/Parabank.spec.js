@@ -10,9 +10,9 @@ const username = "rahul123";
 const password = "Rahul@23";
 
 test("Verify user can transfer funds successfully", async ({ page }) => {
-    await page.goto('/parabank/index.htm');
-    const lp = new LoginPage(page);
-    await lp.loginToApp(username, password);
+   // await page.goto('/parabank/index.htm');
+    // const lp = new LoginPage(page);
+    // await lp.loginToApp(username, password);
     const transfunds = new TransferFundsPage(page);
     await transfunds.transferfunds("100");
 })
