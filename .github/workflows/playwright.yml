@@ -9,7 +9,7 @@ jobs:
  
     env:
       TEST_ENV: qa
-      BASE_URL: https://parabank.parasoft.com
+      BASEURL: https://parabank.parasoft.com
       USERNAME_: ${{ secrets.USERNAME_ }}
       PASSWORD_: ${{ secrets.PASSWORD_ }}
  
