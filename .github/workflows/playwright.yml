@@ -1,27 +1,40 @@
-name: Playwright Tests
+name: ParaBank Playwright CI
+ 
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
+ 
 jobs:
   test:
-    timeout-minutes: 60
     runs-on: ubuntu-latest
+ 
+    env:
+      TEST_ENV: qa
+      BASE_URL: https://parabank.parasoft.com
+      USERNAME_: ${{ secrets.USERNAME_ }}
+      PASSWORD_: ${{ secrets.PASSWORD_ }}
+ 
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - name: Checkout repository
+        uses: actions/checkout@v6
+ 
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+ 
+      - name: Install dependencies
+        run: npm ci
+ 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+ 
+      - name: Run all Chromium tests
+        run: npx playwright test --project=chromium --workers=1 --reporter=html
+ 
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
