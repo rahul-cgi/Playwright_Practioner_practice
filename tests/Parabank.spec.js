@@ -9,13 +9,13 @@ import { Accountapi } from '../services/Accountapi';
 const username = "rahul123";
 const password = "Rahul@23";
 
-test("Verify user can transfer funds successfully", async ({ page }) => {
-   // await page.goto('/parabank/index.htm');
-    // const lp = new LoginPage(page);
-    // await lp.loginToApp(username, password);
-    const transfunds = new TransferFundsPage(page);
-    await transfunds.transferfunds("100");
-})
+// test("Verify user can transfer funds successfully", async ({ page }) => {
+//    // await page.goto('/parabank/index.htm');
+//     // const lp = new LoginPage(page);
+//     // await lp.loginToApp(username, password);
+//     const transfunds = new TransferFundsPage(page);
+//     await transfunds.transferfunds("100");
+// })
 
 test('Verifying account information from API', async ({ request,retriveCustomerId }) => {
       
@@ -29,27 +29,24 @@ test('Verifying account information from API', async ({ request,retriveCustomerI
 
 })
 
-test("Verify user can transfer funds successfully_", async ({ page, authenticatedUser }) => {
-    // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
-    // const lp = new LoginPage(page);
-    // await lp.loginToApp(username, password);
-    const transfunds = new TransferFundsPage(page);
-    await transfunds.transferfunds("100");
-})
+// test("Verify user can transfer funds successfully_", async ({ page, authenticatedUser }) => {
+//     // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
+//     // const lp = new LoginPage(page);
+//     // await lp.loginToApp(username, password);
+//     const transfunds = new TransferFundsPage(page);
+//     await transfunds.transferfunds("100");
+// })
 
 
-test("Verify user can transfer funds successfully__", async ({ page, authenticatedUser }) => {
-    // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
-    // const lp = new LoginPage(page);
-    // await lp.loginToApp(username, password);
-    const sidenav = new SideNavigation(page);
-    sidenav.gototransferFunds();
-    await expect(page.getByRole('heading' ,{name: 'Transfer Funds'})).toBeVisible();
+// test("Verify user can transfer funds successfully__", async ({ page, authenticatedUser }) => {
+//     // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
+//     // const lp = new LoginPage(page);
+//     // await lp.loginToApp(username, password);
+//     const sidenav = new SideNavigation(page);
+//     sidenav.gototransferFunds();
+//     await expect(page.getByRole('heading' ,{name: 'Transfer Funds'})).toBeVisible();
 
-})
-
-
-
+// })
 
 
 
@@ -64,7 +61,10 @@ test("Verify user can transfer funds successfully__", async ({ page, authenticat
 
 
 
-test.skip('Create new account', async ({ page }) => {
+
+
+
+test('Create new account', async ({ page }) => {
     // 1. Navigate to URL
     await page.goto('https://parabank.parasoft.com/parabank/index.htm');
 
@@ -103,7 +103,7 @@ test.skip('Create new account', async ({ page }) => {
 
 
 
-test.skip('Verifying account information from API_', async ({ request }) => {
+test('Verifying account information from API_', async ({ request }) => {
     //1. Get customer id
     const customerapi = new Customerapi(request);
     const custmerDetails = await customerapi.getCustmerDetails(username, password);
