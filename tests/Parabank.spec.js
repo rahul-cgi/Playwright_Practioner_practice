@@ -134,9 +134,9 @@ test.skip('Verifying account information from API_', async ({ request }) => {
 })
 
 
-test.skip("login", async ({ page }) => {
-    await page.goto('https://parabank.parasoft.com/parabank/index.htm');
-    const lp = new LoginPage(page);
+// test.skip("login", async ({ page }) => {
+//     await page.goto('https://parabank.parasoft.com/parabank/index.htm');
+//     const lp = new LoginPage(page);
 
-    await lp.loginToApp(username, password);
-})
+//     await lp.loginToApp(username, password);
+// })
