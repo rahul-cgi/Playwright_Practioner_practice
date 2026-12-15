@@ -64,16 +64,16 @@ test('Verifying account information from API', async ({ request,retriveCustomerI
 
 
 
-test.skip('Create new account', async ({ page }) => {
+test('Create new account', async ({ page }) => {
     // 1. Navigate to URL
-    await page.goto('https://parabank.parasoft.com/parabank/index.htm');
+    // await page.goto('https://parabank.parasoft.com/parabank/index.htm');
 
     // 2. Login using user name and password
     // await page.locator('[name="username"]').fill('rahul123');
     // await page.locator('[name="password"]').fill('Rahul@23');
     // await page.getByRole('button', { name: 'Log In' }).click();
-    const lp = new LoginPage(page);
-    await lp.loginToApp(username, password);
+    // const lp = new LoginPage(page);
+    // await lp.loginToApp(username, password);
 
     // 3. Go to accounts overview and get the accound Id
     const sidenav = new SideNavigation(page);
@@ -106,7 +106,7 @@ test.skip('Create new account', async ({ page }) => {
 test.skip('Verifying account information from API_', async ({ request }) => {
     //1. Get customer id
     const customerapi = new Customerapi(request);
-    const custmerDetails = await customerapi.getCustmerDetails(username, password);
+    const custmerDetails = await customerapi.getCustmerDetails(process.env.USERNAME_,process.env.PASSWORD_);
     // const response = await request.get('https://parabank.parasoft.com/parabank/services/bank/login/rahul123/Rahul@23',
     //     {
     //         headers: { Accept: 'application/json' }
