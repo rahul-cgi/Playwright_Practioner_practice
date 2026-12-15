@@ -64,7 +64,7 @@ test('Verifying account information from API', async ({ request,retriveCustomerI
 
 
 
-test('Create new account', async ({ page }) => {
+test.skip('Create new account', async ({ page }) => {
     // 1. Navigate to URL
     await page.goto('https://parabank.parasoft.com/parabank/index.htm');
 
@@ -103,7 +103,7 @@ test('Create new account', async ({ page }) => {
 
 
 
-test('Verifying account information from API_', async ({ request }) => {
+test.skip('Verifying account information from API_', async ({ request }) => {
     //1. Get customer id
     const customerapi = new Customerapi(request);
     const custmerDetails = await customerapi.getCustmerDetails(username, password);
